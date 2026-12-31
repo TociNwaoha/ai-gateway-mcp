@@ -261,7 +261,7 @@ async def serve(req: Request):
     try:
         return ok({"content": await tool(user, key, args(**(given if isinstance(given, dict) else {})))})
     except NeedsApproval as e:
-        return ok({"content": text(str(e))})  # not an error: it's the agent's turn to ask the user
+        return ok({"content": text(e.message)})  # not an error: it's the agent's turn to ask the user
     except Denied as e:
         problem = e.message
     except ValidationError as e:

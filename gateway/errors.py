@@ -8,3 +8,7 @@ class Denied(Exception):
 
 class NeedsApproval(Exception):
     """An agent asked for something the user hasn't agreed to yet. Nothing was started or charged."""
+
+    def __init__(self, message: str):
+        super().__init__(message)
+        self.message = message  # our own words for the agent, never an exception's details
